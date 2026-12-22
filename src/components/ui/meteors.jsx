@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useRef } from "react";
+import { useInView, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 export function Meteors({
@@ -8,21 +9,12 @@ export function Meteors({
   color = "rgba(255,255,255,0.6)",
   tailColor = "rgba(255,255,255,0.4)",
 }) {
-  const [meteors, setMeteors] = useState([]);
-
-  useEffect(() => {
-    setMeteors(
-      Array.from({ length: count }, (_, i) => ({
-        id: i,
-        left: i * (100 / count),
-        delay: Math.random() * 5,
-        duration: 3 + Math.random() * 7,
-      }))
-    );
-  }, [count]);
+  const ref = useRef(null);
+  const visible = useInView(ref);
+  const reduced = useReducedMotion();
 
   return (
-    <div className={cn("absolute inset-0 overflow-hidden z-0", className)}>
+    <div ref={ref} aria-hidden="true" className={cn("absolute inset-0 overflow-hidden z-0 pointer-events-none", className)}>
       <style>{`
         @keyframes meteor-fall {
           0% { transform: rotate(${angle}deg) translateX(0); opacity: 1; }
@@ -31,17 +23,17 @@ export function Meteors({
         }
       `}</style>
 
-      {meteors.map((meteor) => (
+      {visible && !reduced && Array.from({ length: count }, (_, i) => (
         <span
-          key={meteor.id}
+          key={i}
           className="absolute h-0.5 w-0.5 rounded-full"
           style={{
             top: "-40px",
-            left: `${meteor.left}%`,
+            left: `${i * 100 / count}%`,
             backgroundColor: color,
             boxShadow: "0 0 0 1px rgba(255,255,255,0.08)",
-            animation: `meteor-fall ${meteor.duration}s linear infinite`,
-            animationDelay: `${meteor.delay}s`,
+            animation: `meteor-fall ${3 + (i * 3.71) % 7}s linear infinite`,
+            animationDelay: `${-((i * 2.37) % 6)}s`,
           }}
         >
           <span

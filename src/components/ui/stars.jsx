@@ -1,94 +1,67 @@
-// src/components/ui/stars.jsx
-import React, { useEffect, useRef } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { useInView, useReducedMotion } from "framer-motion";
 
 export function Stars({ count = 80 }) {
   const canvasRef = useRef(null);
-  const shouldReduce = useReducedMotion();
+  const visible = useInView(canvasRef, { margin: "80px" });
+  const reduced = useReducedMotion();
 
   useEffect(() => {
+    if (!visible) return;
     const canvas = canvasRef.current;
-    if (!canvas) return;
     const ctx = canvas.getContext("2d");
-    const parent = canvas.parentElement;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (!ctx) return;
 
-    let width = 0;
-    let height = 0;
-    let stars = [];
-    let animationId;
+    const stars = Array.from({ length: count }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      radius: Math.random() * 0.75 + 0.5,
+      brightness: Math.random() * 0.5 + 0.5,
+      speed: Math.random() * 0.5 + 0.2,
+      phase: Math.random() * Math.PI * 2,
+    }));
 
-    function generateStars() {
-      stars = Array.from({ length: count }).map(() => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        radius: Math.random() * 0.75 + 0.5,
-        baseOpacity: Math.random() * 0.5 + 0.5,
-        speed: Math.random() * 0.5 + 0.2,
-        phase: Math.random() * Math.PI * 2,
-      }));
+    let width, height, timer;
+    function draw() {
+      const time = performance.now() / 1000;
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = "white";
+      for (const star of stars) {
+        const pulse = reduced ? 1 : 0.65 + 0.35 * Math.sin(time * star.speed + star.phase);
+        ctx.globalAlpha = star.brightness * pulse;
+        ctx.beginPath();
+        ctx.arc(star.x * width, star.y * height, star.radius, 0, 2 * Math.PI);
+        ctx.fill();
+      }
     }
 
     function resize() {
-      width = parent.clientWidth;
-      height = parent.clientHeight;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      canvas.style.width = width + "px";
-      canvas.style.height = height + "px";
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      generateStars();
-      if (shouldReduce) drawStatic();
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
+      const scale = Math.min(devicePixelRatio, 1.5);
+      canvas.width = Math.round(width * scale);
+      canvas.height = Math.round(height * scale);
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      draw();
     }
 
-    function drawStatic() {
-      ctx.clearRect(0, 0, width, height);
-      stars.forEach((s) => {
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255,255,255,${s.baseOpacity})`;
-        ctx.fill();
-      });
+    function updatePlayback() {
+      clearInterval(timer);
+      // The stars only change brightness over several seconds.
+      if (!reduced && !document.hidden) timer = setInterval(draw, 100);
     }
 
-    function animate(time) {
-      ctx.clearRect(0, 0, width, height);
-      stars.forEach((s) => {
-        const twinkle = 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(time * 0.001 * s.speed + s.phase));
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255,255,255,${s.baseOpacity * twinkle})`;
-        ctx.fill();
-      });
-      animationId = requestAnimationFrame(animate);
-    }
-
-    resize();
-    window.addEventListener("resize", resize);
-
-    if (!shouldReduce) {
-      animationId = requestAnimationFrame(animate);
-    }
-
+    const observer = new ResizeObserver(resize);
+    observer.observe(canvas);
+    document.addEventListener("visibilitychange", updatePlayback);
+    updatePlayback();
     return () => {
-      window.removeEventListener("resize", resize);
-      if (animationId) cancelAnimationFrame(animationId);
+      observer.disconnect();
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", updatePlayback);
+      canvas.width = canvas.height = 0;
     };
-  }, [count, shouldReduce]);
+  }, [count, visible, reduced]);
 
-  return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      style={{
-        position: "absolute",
-        inset: 0,
-        width: "100%",
-        height: "100%",
-        pointerEvents: "none",
-        zIndex: 0,
-        display: "block",
-      }}
-    />
-  );
+  return <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 w-full h-full pointer-events-none" />;
 }

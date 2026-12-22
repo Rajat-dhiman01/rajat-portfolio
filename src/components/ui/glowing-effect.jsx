@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
-export function GlowingEffect({ blur = 0, inactiveZone = 0.7, proximity = 64, spread = 20, variant = "default", glow = false, className, disabled = false, movementDuration = 2, borderWidth = 1 }) {
+export function GlowingEffect({ blur = 0, inactiveZone = 0.7, proximity = 64, spread = 20, variant = "default", glow = false, className, disabled = false, borderWidth = 1 }) {
   const containerRef = useRef(null);
   const lastPosition = useRef({ x: 0, y: 0 });
   const animationFrameRef = useRef(null);

@@ -1,12 +1,13 @@
+import { projects } from "@/data/projects";
 import { useRef } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { motion as Motion, useInView, useReducedMotion } from "framer-motion";
 import { Meteors } from "@/components/ui/meteors";
 import { Stars } from "@/components/ui/stars";
 
 const stats = [
-  { value: "3+",  label: "Live Products"   },
-  { value: "15+", label: "Tech Stack"      },
-  { value: "∞",   label: "Problems Solved" },
+  { value: "ECE",  label: "Degree" },
+  { value: projects.length, label: "Projects" },
+  { value: "100+", label: "LeetCode problems" },
 ];
 
 export default function About() {
@@ -40,15 +41,15 @@ export default function About() {
 
       <div
         className="mx-auto w-full max-w-7xl"
-        style={{ padding: "0 5rem", position: "relative", zIndex: 1 }}
+        style={{ padding: "0 clamp(1.5rem, 5vw, 5rem)", position: "relative", zIndex: 1 }}
       >
         <div className="about-grid">
 
           {/* ── LEFT - photo ring ── */}
-          <motion.div {...fadeUp(0.1)} className="flex justify-center items-center">
+          <Motion.div {...fadeUp(0.1)} className="flex justify-center items-center">
             <div className="relative flex items-center justify-center" style={{ width: 260, height: 260 }}>
 
-              <motion.div
+              <Motion.div
                 aria-hidden="true"
                 style={{
                   position:     "absolute",
@@ -76,7 +77,7 @@ export default function About() {
                 background:   "var(--bg3)",
               }}>
                 <img
-                  src="https://res.cloudinary.com/dhysr3yfi/image/upload/v1787567936/Rajat_dhiman_u2db6k.jpg"
+                  src="https://res.cloudinary.com/dhysr3yfi/image/upload/w_540,h_540,c_fill,g_face,f_auto,q_auto/v1787567936/Rajat_dhiman_u2db6k.jpg"
                   alt="Rajat Dhiman"
                   style={{
                     width:        "100%",
@@ -89,11 +90,11 @@ export default function About() {
                 />
               </div>
             </div>
-          </motion.div>
+          </Motion.div>
 
           {/* ── RIGHT - text + stats ── */}
           <div>
-            <motion.p {...fadeUp(0)} style={{
+            <Motion.p {...fadeUp(0)} style={{
               fontFamily:    "'JetBrains Mono', monospace",
               fontSize:      "0.6rem",
               letterSpacing: "0.2em",
@@ -102,9 +103,9 @@ export default function About() {
               marginBottom:  "1rem",
             }}>
              About Me
-            </motion.p>
+            </Motion.p>
 
-            <motion.h2 {...fadeUp(0.1)} style={{
+            <Motion.h2 {...fadeUp(0.1)} style={{
               fontFamily:    "'Playfair Display', serif",
               fontSize:      "clamp(2rem, 4vw, 3.5rem)",
               fontWeight:    700,
@@ -112,47 +113,42 @@ export default function About() {
               letterSpacing: "-0.02em",
               marginBottom:  "2rem",
             }}>
-              Engineer who{" "}
+              Electronics{" "}
               <span style={{ color: "var(--muted)", fontStyle: "italic" }}>
-                ships things.
+                and programming.
               </span>
-            </motion.h2>
+            </Motion.h2>
 
-            <motion.p {...fadeUp(0.18)} style={{
+            <Motion.p {...fadeUp(0.18)} style={{
               fontFamily:   "'DM Sans', sans-serif",
               fontSize:     "1rem",
               lineHeight:   1.8,
               color:        "var(--muted)",
               marginBottom: "1.25rem",
             }}>
-              Final year <strong style={{ color: "#fff" }}>ECE student</strong> - building
-              production-grade software that solves real problems. I don't just code - I
-              architect, deploy, and iterate on{" "}
-              <strong style={{ color: "#fff" }}>live products</strong> used by real people.
-            </motion.p>
+              I graduated from GB Pant Engineering College with a degree in electronics and communication engineering. In my final year, I worked on removing noise from PET scans. The tricky part was keeping the fine details that get blurred when you smooth an image.
+            </Motion.p>
 
-            <motion.p {...fadeUp(0.24)} style={{
+            <Motion.p {...fadeUp(0.24)} style={{
               fontFamily:   "'DM Sans', sans-serif",
               fontSize:     "1rem",
               lineHeight:   1.8,
               color:        "var(--muted)",
               marginBottom: "2.5rem",
             }}>
-              From RAG pipelines to AI-powered SaaS, I bridge the gap between{" "}
-              <strong style={{ color: "#fff" }}>electronics engineering</strong> and modern
-              full-stack development.
-            </motion.p>
+              I’ve also worked remotely as an Associate Software Trainee, from August to October 2026. My own projects range from a search tool for PDFs to a booking system for a travel business in Uttarakhand.
+            </Motion.p>
 
-            <motion.div
+            <Motion.div
               {...fadeUp(0.32)}
               style={{
                 display:             "grid",
-                gridTemplateColumns: "repeat(3, 1fr)",
-                gap:                 "1rem",
+                gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+                gap:                 "0.5rem",
               }}
             >
               {stats.map((stat, i) => (
-                <motion.div
+                <Motion.div
                   key={stat.label}
                   initial={{  opacity: 0, y: shouldReduce ? 0 : 20 }}
                   animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduce ? 0 : 20 }}
@@ -161,14 +157,14 @@ export default function About() {
                     background:   "var(--glass)",
                     border:       "1px solid var(--border)",
                     borderRadius: "12px",
-                    padding:      "1.25rem",
+                    padding:      "1rem 0.25rem",
                     textAlign:    "center",
                   }}
                 >
                   <span style={{
                     display:    "block",
                     fontFamily: "'Playfair Display', serif",
-                    fontSize:   "2rem",
+                    fontSize:   "clamp(1.25rem, 5vw, 2rem)",
                     fontWeight: 700,
                     color:      "#fff",
                     lineHeight: 1,
@@ -186,9 +182,9 @@ export default function About() {
                   }}>
                     {stat.label}
                   </span>
-                </motion.div>
+                </Motion.div>
               ))}
-            </motion.div>
+            </Motion.div>
           </div>
 
         </div>
@@ -198,7 +194,7 @@ export default function About() {
         .about-grid {
           display: grid;
           grid-template-columns: 1fr 1.5fr;
-          gap: 5rem;
+          gap: clamp(2rem, 5vw, 5rem);
           align-items: center;
         }
         @media (max-width: 767px) {

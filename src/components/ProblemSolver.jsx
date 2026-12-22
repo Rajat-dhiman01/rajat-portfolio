@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { motion as Motion, useInView } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Stars } from "@/components/ui/stars";
 import { useCardGlow } from "@/lib/useCardGlow";
@@ -25,7 +25,6 @@ const LEETCODE = {
 // ─────────────────────────────────────────────────────────────────────────────
 
 export default function ProblemSolver() {
-  const shouldReduce = useReducedMotion();
 
   const leftRef  = useRef(null);
   const rightRef = useRef(null);
@@ -60,7 +59,7 @@ export default function ProblemSolver() {
         {/* ── Left - text ── */}
         <div ref={leftRef}>
 
-          <motion.p
+          <Motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={leftIn ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
@@ -73,10 +72,10 @@ export default function ProblemSolver() {
               marginBottom: "0.875rem",
             }}
           >
-            Problem Solver
-          </motion.p>
+            LeetCode
+          </Motion.p>
 
-          <motion.h2
+          <Motion.h2
             id="dsa-heading"
             initial={{ opacity: 0, y: 20 }}
             animate={leftIn ? { opacity: 1, y: 0 } : {}}
@@ -91,15 +90,15 @@ export default function ProblemSolver() {
               color: "#fff",
             }}
           >
-            I don&apos;t just build -
+            Programming
             <br />
             <em style={{ color: "var(--muted)", fontStyle: "italic" }}>
-              I solve.
+              practice.
             </em>
-          </motion.h2>
+          </Motion.h2>
 
           {/* Body copy - #b0b0be instead of var(--muted) - readable, not washed */}
-          <motion.p
+          <Motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={leftIn ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.55, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
@@ -111,12 +110,10 @@ export default function ProblemSolver() {
               marginBottom: "1.1rem",
             }}
           >
-            Engineering is fundamentally about problem solving. Beyond shipping
-            products, I sharpen my algorithmic thinking daily on LeetCode -
-            preparing for SDE roles that demand both product instinct and DSA depth.
-          </motion.p>
+            I use LeetCode to practise data structures and algorithms.
+          </Motion.p>
 
-          <motion.p
+          <Motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={leftIn ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.55, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
@@ -127,15 +124,13 @@ export default function ProblemSolver() {
               lineHeight: 1.85,
             }}
           >
-            Arrays, trees, graphs, dynamic programming - consistent daily
-            practice, not just for interviews but for writing better, faster
-            code in production.
-          </motion.p>
+            One example I like is the sliding window. To find the largest sum of five consecutive numbers, you can keep a running total. Subtract the number that just left, add the new one, and you have the next sum.
+          </Motion.p>
 
         </div>
 
         {/* ── Right - LeetCode card ── */}
-        <motion.div
+        <Motion.div
           ref={rightRef}
           onMouseMove={onMouseMove}
           onMouseLeave={onMouseLeave}
@@ -205,7 +200,7 @@ export default function ProblemSolver() {
                 aria-hidden="true"
               >
                 <img
-                  src="https://res.cloudinary.com/dhysr3yfi/image/upload/v1775495635/rajat_pfp_plea4r.png"
+                  src="https://res.cloudinary.com/dhysr3yfi/image/upload/w_96,h_96,c_fill,f_auto,q_auto/v1775495635/rajat_pfp_plea4r.png"
                   alt=""
                   style={{
                     width: "100%",
@@ -347,7 +342,7 @@ export default function ProblemSolver() {
             </a>
 
           </div>
-        </motion.div>
+        </Motion.div>
 
       </div>
     </section>

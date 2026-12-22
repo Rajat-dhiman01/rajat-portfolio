@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { motion as Motion, useInView } from "framer-motion";
 import { Meteors } from "@/components/ui/meteors";
 import { Stars } from "@/components/ui/stars";
 import { useCardGlow } from "@/lib/useCardGlow";
@@ -10,23 +10,23 @@ const BUILDS = [
   {
     id: 1,
     label: "01",
-    title: "Full-Stack SaaS",
+    title: "What counts as noise?",
     description:
-      "End-to-end product development - auth, APIs, databases, deployment. From idea to live product with real users and real traffic.",
+      "In a PET scan, smoothing can blur an edge as easily as it removes noise. The final-year project compares three cases side by side, with Gaussian noise, Poisson noise and a mix of both.",
   },
   {
     id: 2,
     label: "02",
-    title: "AI / RAG Systems",
+    title: "Finding an exact match",
     description:
-      "Production-grade AI pipelines - vector search, hybrid retrieval, LLM integration, streaming responses and real-time UX.",
+      "A search for a name or an acronym needs the exact letters. A question in your own words needs a match in meaning. NotesMind runs both searches and ranks the passages together.",
   },
   {
     id: 3,
     label: "03",
-    title: "Production Deployment",
+    title: "When a route is familiar",
     description:
-      "Security hardening, SEO, rate limiting, custom domains, analytics, CI/CD - everything needed to ship, scale, and maintain.",
+      "Yatri Baba checks a list of known routes first. If a trip matches, it can give a fare without waiting for a language model. Only unfamiliar routes go to the model for an estimate.",
   },
 ];
 
@@ -37,7 +37,7 @@ function BuildCard({ item, index, inView }) {
   const { glowRef, onMouseMove, onMouseLeave } = useCardGlow(wrapRef);
 
   return (
-    <motion.div
+    <Motion.div
       ref={wrapRef}
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
@@ -122,7 +122,7 @@ function BuildCard({ item, index, inView }) {
         {item.description}
       </p>
       </div>
-    </motion.div>
+    </Motion.div>
   );
 }
 
@@ -154,7 +154,7 @@ export default function WhatIBuild() {
 
       {/* Header */}
       <div ref={headerRef} style={{ position: "relative", zIndex: 1 }}>
-        <motion.p
+        <Motion.p
           initial={{ opacity: 0, y: 16 }}
           animate={headerIn ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
@@ -168,9 +168,9 @@ export default function WhatIBuild() {
           }}
         >
     
-        </motion.p>
+        </Motion.p>
 
-        <motion.h2
+        <Motion.h2
           id="build-heading"
           initial={{ opacity: 0, y: 20 }}
           animate={headerIn ? { opacity: 1, y: 0 } : {}}
@@ -185,12 +185,12 @@ export default function WhatIBuild() {
             color: "#fff",
           }}
         >
-          What I
+          A closer
           <br />
           <em style={{ color: "var(--muted)", fontStyle: "italic" }}>
-            build best.
+            look.
           </em>
-        </motion.h2>
+        </Motion.h2>
       </div>
 
       {/* Cards grid */}

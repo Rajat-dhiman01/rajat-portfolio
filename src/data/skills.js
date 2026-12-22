@@ -1,38 +1,34 @@
 export const skills = [
   {
-    group: "Frontend",
+    group: "Image processing",
+    projectId: 4,
     items: [
-      { name: "React / Vite",        level: "expert",     icon: "react" },
-      { name: "Tailwind CSS",        level: "expert",     icon: "tailwindcss" },
-      { name: "Framer Motion",       level: "proficient", icon: "framer" },
-      { name: "shadcn / Aceternity", level: "proficient", icon: null },
+      { name: "Anisotropic diffusion", use: "Smoothing PET images while preserving edges." },
+      { name: "DnCNN", use: "Reducing the noise left after the first smoothing pass." },
     ],
   },
   {
-    group: "Backend",
+    group: "Search and APIs",
+    projectId: 1,
     items: [
-      { name: "FastAPI / Python",    level: "expert",     icon: "fastapi" },
-      { name: "Node / Express",      level: "proficient", icon: "nodedotjs" },
-      { name: "Firebase / Firestore",level: "proficient", icon: "firebase" },
-      { name: "JWT / OAuth",         level: "proficient", icon: null },
+      { name: "Python and FastAPI", use: "Handling PDF uploads and questions about a document." },
+      { name: "BM25 and FAISS", use: "Finding passages by exact wording and by meaning." },
     ],
   },
   {
-    group: "AI / ML",
+    group: "Booking systems",
+    projectId: 2,
     items: [
-      { name: "RAG Pipelines",       level: "expert",     icon: null },
-      { name: "FAISS / Embeddings",  level: "expert",     icon: null },
-      { name: "Groq / OpenAI",       level: "expert",     icon: "openai" },
-      { name: "fal.ai / Flux",       level: "proficient", icon: null },
+      { name: "React", use: "Letting travelers check a fare before they book." },
+      { name: "Firestore", use: "Showing the team new booking requests as they arrive." },
     ],
   },
   {
-    group: "DevOps / Tools",
+    group: "Frontend development",
+    projectId: 3,
     items: [
-      { name: "Vercel / Railway",    level: "expert",     icon: "vercel" },
-      { name: "Git / GitHub",        level: "expert",     icon: "github" },
-      { name: "PostHog",             level: "proficient", icon: "posthog" },
-      { name: "C / C++ (ECE)",       level: "proficient", icon: "cplusplus" },
+      { name: "React and TypeScript", use: "Building the performance gallery and booking inquiry form." },
+      { name: "Tailwind CSS", use: "Laying out photos and performance clips for phones and larger screens." },
     ],
   },
 ];

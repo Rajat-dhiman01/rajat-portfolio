@@ -8,21 +8,24 @@
   --border:   #1e1e28;
   --border2:  #2a2a38;
   --white:    #ffffff;
-  --muted:    #6b6b80;
+  --muted:    #9696aa;
   --muted2:   #3a3a50;
   --glass:    rgba(255, 255, 255, 0.03);
   --glass2:   rgba(255, 255, 255, 0.06);
 }
 
 /* ─── Base Reset ────────────────────────────────── */
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
   background-color: var(--bg);
   color: var(--white);
 }
@@ -106,4 +109,9 @@ body {
 @keyframes twinkle {
   0% { opacity: 0.1; }
   100% { opacity: var(--star-opacity, 0.6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

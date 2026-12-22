@@ -1,4 +1,4 @@
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { motion as Motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { socials } from "@/data/socials";
 
@@ -6,13 +6,11 @@ const LINKS = [
   { label: "Twitter",  href: socials.twitter  },
   { label: "GitHub",   href: socials.github   },
   { label: "LeetCode", href: socials.leetcode },
-  { label: "Resume",   href: socials.resume   },
 ];
 
 export default function Footer() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
-  const shouldReduce = useReducedMotion();
 
   return (
     <footer
@@ -31,7 +29,7 @@ export default function Footer() {
         zIndex: 1,
       }}
     >
-      <motion.span
+      <Motion.span
         initial={{ opacity: 0 }}
         animate={inView ? { opacity: 1 } : {}}
         transition={{ duration: 0.5 }}
@@ -43,9 +41,9 @@ export default function Footer() {
         }}
       >
         Rajat Dhiman
-      </motion.span>
+      </Motion.span>
 
-      <motion.span
+      <Motion.span
         initial={{ opacity: 0 }}
         animate={inView ? { opacity: 1 } : {}}
         transition={{ duration: 0.5, delay: 0.08 }}
@@ -57,9 +55,9 @@ export default function Footer() {
         }}
       >
         © 2026 · Built with React + Vite
-      </motion.span>
+      </Motion.span>
 
-      <motion.nav
+      <Motion.nav
         aria-label="Footer links"
         initial={{ opacity: 0 }}
         animate={inView ? { opacity: 1 } : {}}
@@ -70,7 +68,7 @@ export default function Footer() {
           <a
             key={l.label}
             href={l.href}
-            target={l.label === "Resume" ? "_blank" : "_blank"}
+            target="_blank"
             rel="noopener noreferrer"
             style={{
               fontFamily: "'JetBrains Mono', monospace",
@@ -87,7 +85,7 @@ export default function Footer() {
             {l.label}
           </a>
         ))}
-      </motion.nav>
+      </Motion.nav>
     </footer>
   );
 }

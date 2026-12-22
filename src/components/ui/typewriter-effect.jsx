@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { motion, stagger, useAnimate, useInView } from "framer-motion";
+import { motion as Motion, stagger, useAnimate, useInView } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 export function TypewriterEffect({ words, className, cursorClassName }) {
@@ -19,26 +19,26 @@ export function TypewriterEffect({ words, className, cursorClassName }) {
         { duration: 0.3, delay: stagger(0.1), ease: "easeInOut" }
       );
     }
-  }, [isInView]);
+  }, [isInView, animate]);
 
   return (
     <div className={cn("text-base sm:text-xl md:text-3xl lg:text-5xl font-bold text-center", className)}>
-      <motion.div ref={scope} className="inline">
+      <Motion.div ref={scope} className="inline">
         {wordsArray.map((word, idx) => (
           <div key={`word-${idx}`} className="inline-block">
             {word.text.map((char, index) => (
-              <motion.span
+              <Motion.span
                 key={`char-${index}`}
                 className={cn("opacity-0 hidden dark:text-white text-black", word.className)}
               >
                 {char}
-              </motion.span>
+              </Motion.span>
             ))}
             &nbsp;
           </div>
         ))}
-      </motion.div>
-      <motion.span
+      </Motion.div>
+      <Motion.span
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, repeat: Infinity, repeatType: "reverse" }}
@@ -56,7 +56,7 @@ export function TypewriterEffectSmooth({ words, className, cursorClassName }) {
 
   return (
     <div className={cn("flex space-x-1 my-6", className)}>
-      <motion.div
+      <Motion.div
         className="overflow-hidden pb-2"
         initial={{ width: "0%" }}
         whileInView={{ width: "fit-content" }}
@@ -74,8 +74,8 @@ export function TypewriterEffectSmooth({ words, className, cursorClassName }) {
             </div>
           ))}
         </div>
-      </motion.div>
-      <motion.span
+      </Motion.div>
+      <Motion.span
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, repeat: Infinity, repeatType: "reverse" }}

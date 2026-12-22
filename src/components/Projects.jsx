@@ -1,5 +1,5 @@
-import { useState, useRef, useCallback } from "react";
-import { motion, AnimatePresence, useInView, useReducedMotion } from "framer-motion";
+import { useState, useRef } from "react";
+import { motion as Motion, AnimatePresence, useInView, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { SiGithub } from "@icons-pack/react-simple-icons";
 import { CardContainer, CardBody, CardItem } from "@/components/ui/3d-card";
@@ -14,12 +14,7 @@ import { useCardGlow } from "@/lib/useCardGlow";
 
 function NotesMindLogo() {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
-      <rect width="32" height="32" rx="7" fill="#4f46e5" />
-      <text x="16" y="22" fontFamily="system-ui,sans-serif" fontSize="17" fontWeight="700" fill="white" textAnchor="middle">
-        N
-      </text>
-    </svg>
+    <img src="/assets/logos/notesmind.svg" alt="" width="26" height="26" />
   );
 }
 
@@ -28,6 +23,7 @@ function YatriBabaLogo() {
     <img
       src="/assets/logos/yatribaba-logo.png"
       alt=""
+      loading="lazy"
       aria-hidden="true"
       style={{ width: 26, height: 26, objectFit: "contain", display: "block" }}
     />
@@ -36,8 +32,9 @@ function YatriBabaLogo() {
 function AbhinavPortfolioLogo() {
   return (
     <img
-      src="https://res.cloudinary.com/dhysr3yfi/image/upload/v1781465004/abhinachero_dbjj59.png"
+      src="https://res.cloudinary.com/dhysr3yfi/image/upload/w_64,h_64,c_fill,g_face,f_auto,q_auto/v1781465004/abhinachero_dbjj59.png"
       alt=""
+      loading="lazy"
       aria-hidden="true"
       style={{ width: 26, height: 26, objectFit: "cover", borderRadius: "50%", display: "block" }}
     />
@@ -53,27 +50,26 @@ function ProjectLogo({ id }) {
 
 // ─── Filter tabs ──────────────────────────────────────────────────────────────
 
-const FILTERS = ["All", "Full-Stack", "AI / RAG"];
+const FILTERS = ["All", "ECE", "Full-Stack", "AI / RAG"];
 
 function FilterTabs({ active, onChange }) {
   const shouldReduce = useReducedMotion();
   return (
-    <div role="tablist" aria-label="Filter projects by category" style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+    <div role="group" aria-label="Filter projects by category" style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
       {FILTERS.map((f) => {
         const on = active === f;
         return (
           <button
             key={f}
-            role="tab"
-            aria-selected={on}
+            aria-pressed={on}
             onClick={() => onChange(f)}
             style={{
               position: "relative",
               fontFamily: "'JetBrains Mono', monospace",
-              fontSize: "0.6rem",
+              fontSize: "0.68rem",
               letterSpacing: "0.1em",
               textTransform: "uppercase",
-              padding: "7px 16px",
+              padding: "9px clamp(8px, 2vw, 16px)",
               borderRadius: "6px",
               border: `1px solid ${on ? "rgba(255,255,255,0.42)" : "var(--border2)"}`,
               background: on ? "rgba(255,255,255,0.04)" : "transparent",
@@ -86,7 +82,7 @@ function FilterTabs({ active, onChange }) {
             onBlur={(e) => { e.currentTarget.style.boxShadow = "none"; }}
           >
             {on && !shouldReduce && (
-              <motion.span
+              <Motion.span
                 layoutId="filter-pill"
                 style={{ position: "absolute", inset: 0, borderRadius: "5px", background: "rgba(255,255,255,0.025)", zIndex: 0 }}
                 transition={{ type: "spring", stiffness: 380, damping: 32 }}
@@ -100,35 +96,6 @@ function FilterTabs({ active, onChange }) {
   );
 }
 
-// ─── Placeholder card ─────────────────────────────────────────────────────────
-
-function NextProjectCard() {
-  const shouldReduce = useReducedMotion();
-  return (
-    <motion.div
-      animate={shouldReduce ? {} : { opacity: [0.2, 0.36, 0.2] }}
-      transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
-      aria-label="Next project coming soon"
-      style={{
-        border: "1px dashed var(--border2)",
-        borderRadius: "16px",
-        minHeight: "300px",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: "0.6rem",
-        userSelect: "none",
-      }}
-    >
-      <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "1.4rem", color: "var(--muted2)", lineHeight: 1 }}>+</span>
-      <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.55rem", letterSpacing: "0.16em", color: "var(--muted2)", textTransform: "uppercase" }}>
-        Next project loading...
-      </span>
-    </motion.div>
-  );
-}
-
 // ─── Project card ─────────────────────────────────────────────────────────────
 
 function ProjectCard({ project, index }) {
@@ -137,11 +104,11 @@ function ProjectCard({ project, index }) {
   const { glowRef, onMouseMove, onMouseLeave } = useCardGlow(wrapRef);
 
   return (
-    <motion.div
+    <Motion.div
       ref={wrapRef}
       initial={{ opacity: 0, y: 30 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.58, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.32, delay: index * 0.035, ease: [0.22, 1, 0.36, 1] }}
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
       style={{ position: "relative", borderRadius: "16px" }}
@@ -171,8 +138,8 @@ function ProjectCard({ project, index }) {
         }}
       />
 
-      <CardContainer containerClassName="w-full" className="w-full">
-        <CardBody style={{ width: "100%", height: "auto", minHeight: "300px" }}>
+      <CardContainer containerClassName="h-full w-full" className="h-full w-full">
+        <CardBody style={{ width: "100%", height: "100%", minHeight: "300px" }}>
 
           {/* Card shell */}
           <div
@@ -194,7 +161,9 @@ function ProjectCard({ project, index }) {
             <CardItem translateZ={36} style={{ width: "100%" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "1.5rem" }}>
 
-                <div
+                {project.category === "ECE" ? (
+                  <span className="font-mono text-xs text-white/70 flex h-[42px] items-center">ECE</span>
+                ) : <div
                   aria-hidden="true"
                   style={{
                     width: 42, height: 42,
@@ -206,13 +175,13 @@ function ProjectCard({ project, index }) {
                   }}
                 >
                   <ProjectLogo id={project.id} />
-                </div>
+                </div>}
 
                 <div style={{ display: "flex", gap: "0.375rem" }}>
                   {[
                     { href: project.liveUrl, label: `Open ${project.name}`, icon: <ArrowUpRight size={13} strokeWidth={1.75} /> },
                     { href: project.githubUrl, label: `${project.name} on GitHub`, icon: <SiGithub size={12} /> },
-                  ].map(({ href, label, icon }) => (
+                  ].filter(link => link.href).map(({ href, label, icon }) => (
                     <a
                       key={label}
                       href={href}
@@ -220,7 +189,7 @@ function ProjectCard({ project, index }) {
                       rel="noopener noreferrer"
                       aria-label={label}
                       style={{
-                        width: 30, height: 30,
+                        width: 36, height: 36,
                         border: "1px solid var(--border2)",
                         borderRadius: "6px",
                         display: "flex", alignItems: "center", justifyContent: "center",
@@ -259,7 +228,7 @@ function ProjectCard({ project, index }) {
             <CardItem translateZ={16} style={{ width: "100%" }}>
               <p style={{
                 fontFamily: "'JetBrains Mono', monospace",
-                fontSize: "0.58rem",
+                fontSize: "0.66rem",
                 letterSpacing: "0.1em",
                 color: "#a1a1aa",
                 fontWeight: 500,
@@ -296,7 +265,7 @@ function ProjectCard({ project, index }) {
                     role="listitem"
                     style={{
                       fontFamily: "'JetBrains Mono', monospace",
-                      fontSize: "0.54rem",
+                      fontSize: "0.62rem",
                       letterSpacing: "0.07em",
                       textTransform: "uppercase",
                       padding: "4px 10px",
@@ -322,7 +291,7 @@ function ProjectCard({ project, index }) {
                 paddingTop: "1rem",
                 borderTop: "1px solid var(--border)",
               }}>
-                <span
+                {project.liveUrl && <span
                   aria-hidden="true"
                   style={{
                     width: 6, height: 6,
@@ -332,23 +301,24 @@ function ProjectCard({ project, index }) {
                     display: "inline-block",
                     animation: "statusPulse 2.4s ease-in-out infinite",
                   }}
-                />
-                <span style={{
+                />}
+                <a href={project.liveUrl || project.githubUrl} target="_blank" rel="noopener noreferrer" style={{
                   fontFamily: "'JetBrains Mono', monospace",
-                  fontSize: "0.57rem",
+                  fontSize: "0.65rem",
+                  overflowWrap: "anywhere",
                   letterSpacing: "0.1em",
                   color: "#d4d4d8",
                   fontWeight: 500,
                 }}>
-                  Live at {project.statusUrl}
-                </span>
+                  {project.statusUrl || "View results on GitHub ↗"}
+                </a>
               </div>
             </CardItem>
 
           </div>
         </CardBody>
       </CardContainer>
-    </motion.div>
+    </Motion.div>
   );
 }
 
@@ -382,13 +352,13 @@ export default function Projects() {
       </div>
       <div ref={headerRef}>
 
-        <motion.p
+        <Motion.p
           initial={{ opacity: 0, y: 18 }}
           animate={headerInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           style={{
             fontFamily: "'JetBrains Mono', monospace",
-            fontSize: "0.58rem",
+            fontSize: "0.66rem",
             letterSpacing: "0.2em",
             color: "var(--muted)",
             textTransform: "uppercase",
@@ -396,9 +366,9 @@ export default function Projects() {
           }}
         >
        
-        </motion.p>
+        </Motion.p>
 
-        <motion.h2
+        <Motion.h2
           id="projects-heading"
           initial={{ opacity: 0, y: 20 }}
           animate={headerInView ? { opacity: 1, y: 0 } : {}}
@@ -413,43 +383,40 @@ export default function Projects() {
             color: "#fff",
           }}
         >
-          Things I&apos;ve
+          Selected
           <br />
           <em style={{ color: "var(--muted)", fontStyle: "italic" }}>
-            actually shipped.
+            projects.
           </em>
-        </motion.h2>
+        </Motion.h2>
 
-        <motion.div
+        <Motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={headerInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.55, delay: 0.13, ease: [0.22, 1, 0.36, 1] }}
           style={{ marginBottom: "clamp(2rem, 4vw, 3rem)" }}
         >
           <FilterTabs active={activeFilter} onChange={setActiveFilter} />
-        </motion.div>
+        </Motion.div>
 
       </div>
 
-      <AnimatePresence mode="wait">
-        <motion.div
+      <AnimatePresence mode="sync">
+        <Motion.div
           key={activeFilter}
+          className="grid md:grid-cols-2 min-[1600px]:grid-cols-4"
           initial={shouldReduce ? {} : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={shouldReduce ? {} : { opacity: 0 }}
+          exit={{ opacity: 0, transition: { duration: 0 } }}
           transition={{ duration: 0.16 }}
           style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))",
             gap: "clamp(1rem, 2vw, 1.375rem)",
-            alignItems: "start",
           }}
         >
           {filtered.map((project, i) => (
             <ProjectCard key={project.id} project={project} index={i} />
           ))}
-          {activeFilter === "All" && <NextProjectCard />}
-        </motion.div>
+        </Motion.div>
       </AnimatePresence>
 
       <style>{`

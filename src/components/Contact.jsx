@@ -1,5 +1,5 @@
-import { useRef, useState } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion as Motion, useInView, useReducedMotion } from "framer-motion";
 import { SiGithub, SiX, SiLeetcode } from "@icons-pack/react-simple-icons";
 import { Mail, ArrowUpRight, CheckCircle, AlertCircle, Loader } from "lucide-react";
 import { socials } from "@/data/socials";
@@ -37,11 +37,12 @@ const SOCIAL_LINKS = [
 ];
 
 // Toast notification
-function Toast({ status, onDone }) {
+function Toast({ status }) {
   const isSuccess = status === "success";
 
   return (
-    <motion.div
+    <Motion.div
+      role="status"
       initial={{ opacity: 0, y: 16, scale: 0.96 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 8, scale: 0.97 }}
@@ -92,11 +93,11 @@ function Toast({ status, onDone }) {
           }}
         >
           {isSuccess
-            ? "I'll get back to you within 24h."
+            ? "Thanks for writing."
             : "Please try emailing me directly."}
         </p>
       </div>
-    </motion.div>
+    </Motion.div>
   );
 }
 
@@ -107,9 +108,15 @@ export default function Contact() {
 
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState("idle"); // idle | sending | success | error
-  const [toast, setToast] = useState(false);
+  const toast = status === "success" || status === "error";
+  useEffect(() => {
+    if (!toast) return;
+    const timer = setTimeout(() => setStatus("idle"), 4000);
+    return () => clearTimeout(timer);
+  }, [toast]);
 
   const handleChange = (e) => {
+    e.target.setCustomValidity(e.target.value.trim() ? "" : "Please enter a value.");
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
@@ -138,12 +145,6 @@ export default function Contact() {
     } catch {
       setStatus("error");
     }
-
-    setToast(true);
-    setTimeout(() => {
-      setToast(false);
-      setStatus("idle");
-    }, 4000);
   };
 
   const fadeUp = (delay = 0) => ({
@@ -168,7 +169,7 @@ export default function Contact() {
         <Stars count={80} />
       </div>
       <div ref={headerRef}>
-        <motion.p
+        <Motion.p
           {...fadeUp(0)}
           style={{
             fontFamily: "'JetBrains Mono', monospace",
@@ -180,9 +181,9 @@ export default function Contact() {
           }}
         >
    
-        </motion.p>
+        </Motion.p>
 
-        <motion.h2
+        <Motion.h2
           id="contact-heading"
           {...fadeUp(0.07)}
           style={{
@@ -195,12 +196,12 @@ export default function Contact() {
             color: "#fff",
           }}
         >
-          Let&apos;s work
+          Get in
           <br />
           <em style={{ color: "var(--muted)", fontStyle: "italic" }}>
-            together.
+            touch.
           </em>
-        </motion.h2>
+        </Motion.h2>
       </div>
 
       <div
@@ -211,36 +212,7 @@ export default function Contact() {
           alignItems: "start",
         }}
       >
-        <motion.div {...fadeUp(0.12)}>
-          <div
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "8px",
-              fontFamily: "'JetBrains Mono', monospace",
-              fontSize: "0.58rem",
-              letterSpacing: "0.14em",
-              color: "#4ade80",
-              border: "1px solid rgba(74,222,128,0.2)",
-              padding: "6px 14px",
-              borderRadius: "20px",
-              marginBottom: "1.5rem",
-              textTransform: "uppercase",
-            }}
-          >
-            <span
-              style={{
-                width: 6,
-                height: 6,
-                borderRadius: "50%",
-                background: "#4ade80",
-                flexShrink: 0,
-                animation: "statusPulse 2.4s ease-in-out infinite",
-              }}
-              aria-hidden="true"
-            />
-            Open to full-time roles
-          </div>
+        <Motion.div {...fadeUp(0.12)}>
 
           <p
             style={{
@@ -251,9 +223,7 @@ export default function Contact() {
               marginBottom: "2.5rem",
             }}
           >
-            Looking for full-time SDE or product engineering roles. I bring
-            production-proven code, AI integration experience, and a builder&apos;s
-            mindset to every team.
+            Curious about one of the projects, or working on a similar problem? I’d be happy to compare notes. You can also reach me here about working together.
           </p>
 
           <nav
@@ -343,12 +313,11 @@ export default function Contact() {
               </a>
             ))}
           </nav>
-        </motion.div>
+        </Motion.div>
 
-        <motion.div {...fadeUp(0.2)}>
+        <Motion.div {...fadeUp(0.2)}>
           <form
             onSubmit={handleSubmit}
-            noValidate
             aria-label="Contact form"
             style={{ display: "flex", flexDirection: "column", gap: "1rem" }}
           >
@@ -386,10 +355,12 @@ export default function Contact() {
                   id={`contact-${field.name}`}
                   name={field.name}
                   type={field.type}
+                  autoComplete={field.name}
                   placeholder={field.placeholder}
                   value={form[field.name]}
                   onChange={handleChange}
                   required
+                  disabled={status === "sending"}
                   style={{
                     background: "var(--glass)",
                     border: "1px solid var(--border)",
@@ -397,8 +368,7 @@ export default function Contact() {
                     padding: "12px 16px",
                     color: "#fff",
                     fontFamily: "'DM Sans', sans-serif",
-                    fontSize: "0.9rem",
-                    outline: "none",
+                    fontSize: "1rem",
                     transition: "border-color 0.2s",
                     width: "100%",
                   }}
@@ -429,10 +399,11 @@ export default function Contact() {
                 id="contact-message"
                 name="message"
                 rows={5}
-                placeholder="Tell me about the role or opportunity..."
+                placeholder="What’s on your mind?"
                 value={form.message}
                 onChange={handleChange}
                 required
+                disabled={status === "sending"}
                 style={{
                   background: "var(--glass)",
                   border: "1px solid var(--border)",
@@ -440,10 +411,9 @@ export default function Contact() {
                   padding: "12px 16px",
                   color: "#fff",
                   fontFamily: "'DM Sans', sans-serif",
-                  fontSize: "0.9rem",
-                  outline: "none",
+                  fontSize: "1rem",
                   transition: "border-color 0.2s",
-                  resize: "none",
+                  resize: "vertical",
                   width: "100%",
                 }}
                 onFocus={(e) => {
@@ -501,21 +471,14 @@ export default function Contact() {
               )}
             </button>
           </form>
-        </motion.div>
+        </Motion.div>
       </div>
 
       {toast && (
-        <Toast
-          status={status === "idle" ? (form.name ? "error" : "success") : status}
-          onDone={() => setToast(false)}
-        />
+        <Toast status={status} />
       )}
 
       <style>{`
-        @keyframes statusPulse {
-          0%, 100% { opacity: 1; }
-          50% { opacity: 0.4; }
-        }
         @keyframes spin {
           to { transform: rotate(360deg); }
         }
